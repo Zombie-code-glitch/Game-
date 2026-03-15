@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Zombie Shooter</title>
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+}
+
+#game{
+  width:300px;
+  height:400px;
+  margin:auto;
+  background:#222;
+  position:relative;
+  overflow:hidden;
+}
+
+.zombie{
+  width:40px;
+  height:40px;
+  background:green;
+  position:absolute;
+  top:0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Zombie Shooter 🧟</h1>
+<p>Zombie дээр дарж бууд!</p>
+<h2>Score: <span id="score">0</span></h2>
+
+<div id="game"></div>
+
+<script>
+let score=0;
+
+function spawnZombie(){
+  let zombie=document.createElement("div");
+  zombie.classList.add("zombie");
+  
+  zombie.style.left=Math.random()*260+"px";
+  
+  zombie.onclick=function(){
+    score++;
+    document.getElementById("score").innerText=score;
+    zombie.remove();
+  }
+
+  document.getElementById("game").appendChild(zombie);
+
+  setTimeout(()=>{
+    zombie.remove();
+  },2000);
+}
+
+setInterval(spawnZombie,1000);
+</script>
+
+</body>
+</html>
